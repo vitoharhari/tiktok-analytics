@@ -44,17 +44,19 @@ git push -u origin main
 1. Buka tab **Actions** di repository Anda -> jika diminta, klik **I understand my workflows, go ahead and enable them**.
 2. Buka **Settings -> Actions -> General** -> pastikan **Workflow permissions** disetel ke **Read and write permissions** (agar workflow bisa meng-commit pembaruan ke `data/analytics.json`), lalu klik **Save**.
 
-### 5. Pasang Kunci TikTok API di GitHub Secrets (Opsional untuk Data Live)
-1. Buka **Settings -> Secrets and variables -> Actions** -> klik **New repository secret**.
-2. Tambahkan secret berikut sesuai kebutuhan:
-   - `TIKTOK_CLIENT_KEY` — Client Key dari TikTok Developer
-   - `TIKTOK_CLIENT_SECRET` — Client Secret dari TikTok Developer
-   - `TIKTOK_ACCESS_TOKEN` — Access Token TikTok API v2
-   - `TIKTOK_REFRESH_TOKEN` — Refresh Token (opsional, untuk auto-refresh token)
-   - `GOOGLE_SHEETS_JSON_URL` — URL Web App Google Apps Script JSON (opsional jika tetap ingin sinkron produk/GMV dari Google Sheets)
+### 5. Aktivasi TikTok Client Key, Secret & Access Token lewat WebApp
+1. Buka WebApp Anda lalu klik tombol **Aktivasi API** (di kartu *Akses Utama: Client Key & Secret*) atau klik tombol akun **Om Pung Store 🔑** di header atas.
+2. Pada tab **Aktivasi TikTok API**, masukkan:
+   - **TikTok Client Key** (`TIKTOK_CLIENT_KEY`)
+   - **TikTok Client Secret** (`TIKTOK_CLIENT_SECRET`)
+   - **TikTok Access Token** (`TIKTOK_ACCESS_TOKEN`) — atau klik **Buat & Buka Link OAuth** untuk mendapatkan kode otorisasi TikTok
+   - **TikTok Refresh Token** *(opsional, agar server auto-refresh tiap 1 jam)*
+3. Klik **Aktivasi & Simpan** untuk mengaktifkan di WebApp, atau isi konfigurasi GitHub di tab **Profil Toko & Server GitHub** lalu klik **Aktifkan ke Server GitHub** untuk mengirim secrets terenkripsi langsung ke GitHub Repository Secrets.
 
-### 6. Hubungkan Tombol "Sinkron Sekarang" di WebApp (Opsional)
-Agar tombol **Sinkron Sekarang** dan **Reset Trigger 1 Jam Cloud** di WebApp bisa langsung memicu server GitHub Actions:
+*(Alternatif manual: Anda tetap bisa mengisi `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_ACCESS_TOKEN`, `TIKTOK_REFRESH_TOKEN`, dan `GOOGLE_SHEETS_JSON_URL` secara manual di **Settings -> Secrets and variables -> Actions**).*
+
+### 6. Hubungkan Tombol "Sinkron Sekarang" & "Aktifkan ke Server GitHub" (Opsional)
+Agar WebApp bisa langsung mengirim secrets terenkripsi dan memicu server GitHub Actions:
 1. Di GitHub, buka **Settings -> Developer settings -> Personal access tokens -> Fine-grained tokens** -> **Generate new token**.
-2. Pilih repository `tiktok-analytics`, beri izin **Actions: Read and write**, lalu salin token-nya.
-3. Di WebApp, klik tombol **Detail Akun** -> isi **GitHub Owner**, **Nama Repository**, dan **GitHub Personal Access Token**, lalu klik **Simpan Pengaturan**.
+2. Pilih repository `tiktok-analytics`, beri izin **Actions: Read and write** dan **Secrets: Read and write**, lalu salin token-nya.
+3. Di WebApp, buka **Detail Akun** -> tab **Profil Toko & Server GitHub** -> isi **GitHub Owner**, **Nama Repository**, dan **GitHub Personal Access Token**, lalu klik **Aktivasi & Simpan**.

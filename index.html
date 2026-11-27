@@ -362,6 +362,12 @@
             </span>
             <h3>Akses Utama: Client Key &amp; Secret</h3>
           </div>
+          <button class="btn-activate-key" id="btnOpenActivation" type="button">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+            </svg>
+            Aktivasi API
+          </button>
         </div>
 
         <p class="access-desc">
@@ -373,6 +379,12 @@
             <span class="access-row-label">Status Akun:</span>
             <span class="access-row-val text-emerald" id="accessAccountStatus">
               <span class="dot dot-green"></span> Terhubung (Om Pung Store)
+            </span>
+          </div>
+          <div class="access-row">
+            <span class="access-row-label">Status Aktivasi API:</span>
+            <span class="access-row-val" id="accessApiKeyStatus">
+              <span class="dot dot-amber"></span> Menunggu Aktivasi Key &amp; Token
             </span>
           </div>
           <div class="access-row">
@@ -451,53 +463,143 @@
     </div>
   </div>
 
-  <!-- MODAL: DETAIL AKUN & KONFIGURASI SERVER GITHUB -->
+  <!-- MODAL: DETAIL AKUN, AKTIVASI TIKTOK API & SERVER GITHUB -->
   <div class="modal-backdrop hidden" id="modalAccount">
     <div class="modal-box modal-box-lg">
       <div class="modal-header">
-        <h4>Detail Akun &amp; Server GitHub</h4>
+        <h4>Aktivasi TikTok API &amp; Pengaturan Server</h4>
         <button class="modal-close" data-close="modalAccount" type="button">&times;</button>
       </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button class="modal-tab active" data-modal-tab="tiktokApi" type="button">
+          &#128273; Aktivasi TikTok API
+        </button>
+        <button class="modal-tab" data-modal-tab="storeGithub" type="button">
+          &#9881;&#65039; Profil Toko &amp; Server GitHub
+        </button>
+      </div>
+
       <form id="formAccount" class="modal-body">
-        <div class="form-grid">
-          <label class="field">
-            <span>Nama Toko / Kreator</span>
-            <input type="text" id="inputStoreName" required />
-          </label>
-          <label class="field">
-            <span>Username TikTok</span>
-            <input type="text" id="inputStoreHandle" required />
-          </label>
-          <label class="field">
-            <span>Deskripsi / Bio</span>
-            <input type="text" id="inputStoreBio" required />
-          </label>
-          <label class="field">
-            <span>Target Upload Hari Ini</span>
-            <input type="number" id="inputDailyTarget" min="1" required />
-          </label>
+        <!-- TAB 1: AKTIVASI TIKTOK API -->
+        <div class="modal-tab-panel" id="panelTiktokApi">
+          <div class="api-status-strip" id="apiStatusStrip">
+            <span class="api-chip" id="chipClientKey">Client Key: Kosong</span>
+            <span class="api-chip" id="chipClientSecret">Client Secret: Kosong</span>
+            <span class="api-chip" id="chipAccessToken">Access Token: Kosong</span>
+          </div>
+
+          <div class="field-list">
+            <div class="field">
+              <div class="field-label-row">
+                <span>TikTok Client Key <small class="secret-tag">TIKTOK_CLIENT_KEY</small></span>
+                <button class="btn-inline-copy" data-copy-target="inputTikTokClientKey" type="button">Salin</button>
+              </div>
+              <div class="input-with-toggle">
+                <input type="text" id="inputTikTokClientKey" placeholder="Contoh: awxxxxxxxxxxxxxx" autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <span>TikTok Client Secret <small class="secret-tag">TIKTOK_CLIENT_SECRET</small></span>
+                <button class="btn-inline-copy" data-copy-target="inputTikTokClientSecret" type="button">Salin</button>
+              </div>
+              <div class="input-with-toggle">
+                <input type="password" id="inputTikTokClientSecret" placeholder="Masukkan Client Secret TikTok Developer" autocomplete="off" />
+                <button class="btn-toggle-eye" data-toggle-eye="inputTikTokClientSecret" type="button" title="Tampilkan / Sembunyikan">&#128065;</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <span>TikTok Access Token <small class="secret-tag">TIKTOK_ACCESS_TOKEN</small></span>
+                <button class="btn-inline-copy" data-copy-target="inputTikTokAccessToken" type="button">Salin</button>
+              </div>
+              <div class="input-with-toggle">
+                <input type="password" id="inputTikTokAccessToken" placeholder="act.xxxxxxxxxxxxxxxxxxxx" autocomplete="off" />
+                <button class="btn-toggle-eye" data-toggle-eye="inputTikTokAccessToken" type="button" title="Tampilkan / Sembunyikan">&#128065;</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <span>TikTok Refresh Token <small class="secret-tag">Opsional</small></span>
+                <button class="btn-inline-copy" data-copy-target="inputTikTokRefreshToken" type="button">Salin</button>
+              </div>
+              <div class="input-with-toggle">
+                <input type="password" id="inputTikTokRefreshToken" placeholder="rft.xxxxxxxxxxxxxxxxxxxx (untuk auto-refresh 1 jam)" autocomplete="off" />
+                <button class="btn-toggle-eye" data-toggle-eye="inputTikTokRefreshToken" type="button" title="Tampilkan / Sembunyikan">&#128065;</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="oauth-helper-box">
+            <div class="oauth-helper-head">
+              <strong>Bantuan OAuth TikTok Developer</strong>
+              <button class="btn-outline-mini" id="btnBuildOAuthLink" type="button">Buat &amp; Buka Link OAuth</button>
+            </div>
+            <p class="oauth-helper-text" id="oauthCodeNotice">
+              Isi <strong>Client Key</strong> lalu klik <em>Buat &amp; Buka Link OAuth</em> untuk login ke TikTok. Redirect URI: <code id="oauthRedirectPreview"></code>
+            </p>
+          </div>
         </div>
 
-        <hr class="modal-divider" />
-        <p class="modal-section-title">Integrasi Server GitHub Actions (Opsional untuk Tombol Sinkron Live)</p>
-        <div class="form-grid">
-          <label class="field">
-            <span>GitHub Owner / Username</span>
-            <input type="text" id="inputGhOwner" placeholder="misal: username-anda" />
-          </label>
-          <label class="field">
-            <span>Nama Repository</span>
-            <input type="text" id="inputGhRepo" placeholder="misal: tiktok-analytics" />
-          </label>
-          <label class="field field-full">
-            <span>GitHub Personal Access Token (PAT - scope: workflow)</span>
-            <input type="password" id="inputGhToken" placeholder="github_pat_... (disimpan lokal di browser)" />
-          </label>
+        <!-- TAB 2: PROFIL TOKO & SERVER GITHUB -->
+        <div class="modal-tab-panel hidden" id="panelStoreGithub">
+          <div class="form-grid">
+            <label class="field">
+              <span>Nama Toko / Kreator</span>
+              <input type="text" id="inputStoreName" required />
+            </label>
+            <label class="field">
+              <span>Username TikTok</span>
+              <input type="text" id="inputStoreHandle" required />
+            </label>
+            <label class="field">
+              <span>Deskripsi / Bio</span>
+              <input type="text" id="inputStoreBio" required />
+            </label>
+            <label class="field">
+              <span>Target Upload Hari Ini</span>
+              <input type="number" id="inputDailyTarget" min="1" required />
+            </label>
+          </div>
+
+          <hr class="modal-divider" />
+          <p class="modal-section-title">Integrasi Server GitHub Actions (Sinkron &amp; Simpan Secrets)</p>
+          <div class="form-grid">
+            <label class="field">
+              <span>GitHub Owner / Username</span>
+              <input type="text" id="inputGhOwner" placeholder="misal: username-anda" />
+            </label>
+            <label class="field">
+              <span>Nama Repository</span>
+              <input type="text" id="inputGhRepo" placeholder="misal: tiktok-analytics" />
+            </label>
+            <label class="field field-full">
+              <span>GitHub Personal Access Token (PAT - scope: Actions &amp; Secrets)</span>
+              <div class="input-with-toggle">
+                <input type="password" id="inputGhToken" placeholder="github_pat_... (disimpan lokal di browser)" />
+                <button class="btn-toggle-eye" data-toggle-eye="inputGhToken" type="button" title="Tampilkan / Sembunyikan">&#128065;</button>
+              </div>
+            </label>
+          </div>
+
+          <div class="gh-secrets-link-row">
+            <a class="link-cyan hidden" id="linkGhSecrets" href="#" target="_blank" rel="noopener noreferrer">
+              &#8599; Buka Halaman GitHub Secrets Repository
+            </a>
+          </div>
         </div>
 
-        <div class="modal-actions">
-          <button class="btn-secondary" data-close="modalAccount" type="button">Tutup</button>
-          <button class="btn-primary-cyan" type="submit">Simpan Pengaturan</button>
+        <div class="modal-actions modal-actions-split">
+          <button class="btn-danger-ghost" id="btnResetApiKeys" type="button">Reset Key</button>
+          <div class="modal-actions-right">
+            <button class="btn-secondary" data-close="modalAccount" type="button">Tutup</button>
+            <button class="btn-outline-cyan" id="btnPushSecretsGithub" type="button" title="Kirim terenkripsi ke GitHub Repository Secrets">Aktifkan ke Server GitHub</button>
+            <button class="btn-primary-cyan" type="submit">Aktivasi &amp; Simpan</button>
+          </div>
         </div>
       </form>
     </div>

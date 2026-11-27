@@ -5,6 +5,7 @@
     THEME: "tt_gh_theme",
     OVERRIDES: "tt_gh_manual_overrides",
     GH_CONFIG: "tt_gh_server_config",
+    TIKTOK_KEYS: "tt_gh_tiktok_credentials",
     SYNC_SECONDS: "tt_gh_sync_seconds",
   };
 
@@ -280,6 +281,26 @@
     localStorage.setItem(STORAGE_KEYS.GH_CONFIG, JSON.stringify(cfg));
   }
 
+  function loadTikTokCredentials() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.TIKTOK_KEYS) || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  function saveTikTokCredentials(creds) {
+    localStorage.setItem(STORAGE_KEYS.TIKTOK_KEYS, JSON.stringify(creds));
+  }
+
+  function clearTikTokCredentials() {
+    localStorage.removeItem(STORAGE_KEYS.TIKTOK_KEYS);
+  }
+
+  function isTikTokActivated(creds = loadTikTokCredentials()) {
+    return Boolean(creds.clientKey && creds.clientSecret && creds.accessToken);
+  }
+
   function applyOverrides(data) {
     const ov = loadOverrides();
     if (ov.profile) {
@@ -433,6 +454,19 @@
 
     $("accessAccountStatus").innerHTML = `<span class="dot dot-green"></span> Terhubung (${escapeHtml(profile.name)})`;
     $("lastSyncTimestamp").textContent = sync.lastSync;
+
+    const creds = loadTikTokCredentials();
+    const apiEl = $("accessApiKeyStatus");
+    if (isTikTokActivated(creds)) {
+      apiEl.className = "access-row-val text-emerald";
+      apiEl.innerHTML = `<span class="dot dot-green"></span> Teraktivasi (Key, Secret &amp; Token)`;
+    } else if (creds.clientKey || creds.clientSecret || creds.accessToken) {
+      apiEl.className = "access-row-val text-amber";
+      apiEl.innerHTML = `<span class="dot dot-amber"></span> Sebagian Terisi (Lengkapi di Aktivasi API)`;
+    } else {
+      apiEl.className = "access-row-val text-amber";
+      apiEl.innerHTML = `<span class="dot dot-amber"></span> Menunggu Aktivasi Key &amp; Token`;
+    }
 
     const gh = loadGithubConfig();
     if (gh.owner && gh.repo) {
@@ -786,21 +820,229 @@
       showToast("Total GMV berhasil diperbarui.");
     });
 
-    // Modal: Account & GitHub Config
-    const openAccountModal = () => {
+    // Modal: Account, TikTok API Activation & GitHub Config
+    const switchModalTab = (tabName) => {
+      document.querySelectorAll(".modal-tab").forEach((b) => {
+        b.classList.toggle("active", b.dataset.modalTab === tabName);
+      });
+      $("panelTiktokApi").classList.toggle("hidden", tabName !== "tiktokApi");
+      $("panelStoreGithub").classList.toggle("hidden", tabName !== "storeGithub");
+    };
+
+    const updateApiChips = () => {
+      const ck = $("inputTikTokClientKey").value.trim();
+      const cs = $("inputTikTokClientSecret").value.trim();
+      const at = $("inputTikTokAccessToken").value.trim();
+
+      $("chipClientKey").textContent = `Client Key: ${ck ? "Terisi ✓" : "Kosong"}`;
+      $("chipClientKey").classList.toggle("ok", Boolean(ck));
+
+      $("chipClientSecret").textContent = `Client Secret: ${cs ? "Terisi ✓" : "Kosong"}`;
+      $("chipClientSecret").classList.toggle("ok", Boolean(cs));
+
+      $("chipAccessToken").textContent = `Access Token: ${at ? "Terisi ✓" : "Kosong"}`;
+      $("chipAccessToken").classList.toggle("ok", Boolean(at));
+    };
+
+    const updateGhSecretsLink = () => {
+      const owner = $("inputGhOwner").value.trim();
+      const repo = $("inputGhRepo").value.trim();
+      const linkEl = $("linkGhSecrets");
+      if (owner && repo) {
+        linkEl.href = `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/settings/secrets/actions`;
+        linkEl.classList.remove("hidden");
+      } else {
+        linkEl.classList.add("hidden");
+      }
+    };
+
+    const openAccountModal = (initialTab = "tiktokApi") => {
       const gh = loadGithubConfig();
+      const creds = loadTikTokCredentials();
+
       $("inputStoreName").value = state.data.profile.name;
       $("inputStoreHandle").value = state.data.profile.handle;
       $("inputStoreBio").value = state.data.profile.bio;
       $("inputDailyTarget").value = state.data.profile.dailyTarget;
+
       $("inputGhOwner").value = gh.owner || "";
       $("inputGhRepo").value = gh.repo || "";
       $("inputGhToken").value = gh.token || "";
+
+      $("inputTikTokClientKey").value = creds.clientKey || "";
+      $("inputTikTokClientSecret").value = creds.clientSecret || "";
+      $("inputTikTokAccessToken").value = creds.accessToken || "";
+      $("inputTikTokRefreshToken").value = creds.refreshToken || "";
+
+      const redirectUri = `${window.location.origin}${window.location.pathname}`;
+      $("oauthRedirectPreview").textContent = redirectUri;
+
+      updateApiChips();
+      updateGhSecretsLink();
+      switchModalTab(initialTab);
       openModal("modalAccount");
     };
 
-    $("btnAccountDetails").addEventListener("click", openAccountModal);
-    $("btnAccountPill").addEventListener("click", openAccountModal);
+    $("btnAccountDetails").addEventListener("click", () => openAccountModal("storeGithub"));
+    $("btnAccountPill").addEventListener("click", () => openAccountModal("tiktokApi"));
+    $("btnOpenActivation").addEventListener("click", () => openAccountModal("tiktokApi"));
+
+    document.querySelectorAll(".modal-tab").forEach((tabBtn) => {
+      tabBtn.addEventListener("click", () => switchModalTab(tabBtn.dataset.modalTab));
+    });
+
+    ["inputTikTokClientKey", "inputTikTokClientSecret", "inputTikTokAccessToken"].forEach((id) => {
+      $(id).addEventListener("input", updateApiChips);
+    });
+    ["inputGhOwner", "inputGhRepo"].forEach((id) => {
+      $(id).addEventListener("input", updateGhSecretsLink);
+    });
+
+    // Show / Hide password fields
+    document.querySelectorAll("[data-toggle-eye]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = $(btn.dataset.toggleEye);
+        input.type = input.type === "password" ? "text" : "password";
+      });
+    });
+
+    // 1-click Copy credential value
+    document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const val = $(btn.dataset.copyTarget).value.trim();
+        if (!val) {
+          showToast("Kolom masih kosong, belum ada yang disalin.");
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(val);
+          showToast("Nilai berhasil disalin ke clipboard.");
+        } catch {
+          showToast("Gagal menyalin otomatis, silakan salin manual.");
+        }
+      });
+    });
+
+    // OAuth Authorize Link Builder
+    $("btnBuildOAuthLink").addEventListener("click", () => {
+      const clientKey = $("inputTikTokClientKey").value.trim();
+      if (!clientKey) {
+        showToast("Isi TikTok Client Key terlebih dahulu.");
+        return;
+      }
+      const redirectUri = `${window.location.origin}${window.location.pathname}`;
+      const csrfState = Math.random().toString(36).slice(2, 10);
+      const authUrl =
+        `https://www.tiktok.com/v2/auth/authorize/` +
+        `?client_key=${encodeURIComponent(clientKey)}` +
+        `&scope=${encodeURIComponent("user.info.basic,video.list")}` +
+        `&response_type=code` +
+        `&redirect_uri=${encodeURIComponent(redirectUri)}` +
+        `&state=${encodeURIComponent(csrfState)}`;
+      window.open(authUrl, "_blank", "noopener,noreferrer");
+      showToast("Membuka halaman otorisasi TikTok OAuth...");
+    });
+
+    // Push encrypted secrets directly to GitHub Repository Secrets
+    async function pushSecretsToGithub(owner, repo, token, secretsMap) {
+      const headers = {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${token}`,
+        "X-GitHub-Api-Version": "2022-11-28",
+      };
+
+      const keyRes = await fetch(
+        `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/actions/secrets/public-key`,
+        { headers }
+      );
+      if (!keyRes.ok) {
+        throw new Error(`Gagal ambil Public Key GitHub (${keyRes.status}). Pastikan PAT punya izin Secrets: Read & Write.`);
+      }
+      const { key, key_id } = await keyRes.json();
+
+      // Load libsodium-wrappers ESM to seal secret with repo public key
+      const sodiumMod = await import("https://esm.sh/libsodium-wrappers@0.7.15");
+      const sodium = sodiumMod.default || sodiumMod;
+      await sodium.ready;
+
+      const binkey = sodium.from_base64(key, sodium.base64_variants.ORIGINAL);
+      const entries = Object.entries(secretsMap).filter(([, val]) => Boolean(val));
+
+      for (const [secretName, secretVal] of entries) {
+        const binsec = sodium.from_string(secretVal);
+        const encBytes = sodium.crypto_box_seal(binsec, binkey);
+        const encryptedValue = sodium.to_base64(encBytes, sodium.base64_variants.ORIGINAL);
+
+        const putRes = await fetch(
+          `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/actions/secrets/${secretName}`,
+          {
+            method: "PUT",
+            headers: { ...headers, "Content-Type": "application/json" },
+            body: JSON.stringify({ encrypted_value: encryptedValue, key_id }),
+          }
+        );
+        if (!putRes.ok) {
+          throw new Error(`Gagal simpan ${secretName} (${putRes.status}).`);
+        }
+      }
+      return entries.length;
+    }
+
+    $("btnPushSecretsGithub").addEventListener("click", async () => {
+      const gh = {
+        owner: $("inputGhOwner").value.trim(),
+        repo: $("inputGhRepo").value.trim(),
+        token: $("inputGhToken").value.trim(),
+      };
+      const creds = {
+        TIKTOK_CLIENT_KEY: $("inputTikTokClientKey").value.trim(),
+        TIKTOK_CLIENT_SECRET: $("inputTikTokClientSecret").value.trim(),
+        TIKTOK_ACCESS_TOKEN: $("inputTikTokAccessToken").value.trim(),
+        TIKTOK_REFRESH_TOKEN: $("inputTikTokRefreshToken").value.trim(),
+      };
+
+      if (!creds.TIKTOK_CLIENT_KEY || !creds.TIKTOK_CLIENT_SECRET || !creds.TIKTOK_ACCESS_TOKEN) {
+        showToast("Lengkapi Client Key, Client Secret, dan Access Token terlebih dahulu.");
+        return;
+      }
+      if (!gh.owner || !gh.repo || !gh.token) {
+        switchModalTab("storeGithub");
+        showToast("Isi GitHub Owner, Nama Repo, dan PAT (scope Secrets) di tab Profil & Server.");
+        return;
+      }
+
+      const btn = $("btnPushSecretsGithub");
+      btn.disabled = true;
+      btn.textContent = "Mengirim Secrets...";
+      try {
+        const count = await pushSecretsToGithub(gh.owner, gh.repo, gh.token, creds);
+        saveTikTokCredentials({
+          clientKey: creds.TIKTOK_CLIENT_KEY,
+          clientSecret: creds.TIKTOK_CLIENT_SECRET,
+          accessToken: creds.TIKTOK_ACCESS_TOKEN,
+          refreshToken: creds.TIKTOK_REFRESH_TOKEN,
+        });
+        saveGithubConfig(gh);
+        renderProfileAndKpis();
+        showToast(`${count} secret TikTok berhasil diaktifkan terenkripsi di server GitHub!`);
+      } catch (err) {
+        showToast(`${err.message} Anda tetap bisa salin manual ke GitHub Secrets.`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Aktifkan ke Server GitHub";
+      }
+    });
+
+    $("btnResetApiKeys").addEventListener("click", () => {
+      clearTikTokCredentials();
+      $("inputTikTokClientKey").value = "";
+      $("inputTikTokClientSecret").value = "";
+      $("inputTikTokAccessToken").value = "";
+      $("inputTikTokRefreshToken").value = "";
+      updateApiChips();
+      renderProfileAndKpis();
+      showToast("Kredensial TikTok di browser berhasil direset.");
+    });
 
     $("formAccount").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -819,9 +1061,21 @@
         token: $("inputGhToken").value.trim(),
       });
 
+      const creds = {
+        clientKey: $("inputTikTokClientKey").value.trim(),
+        clientSecret: $("inputTikTokClientSecret").value.trim(),
+        accessToken: $("inputTikTokAccessToken").value.trim(),
+        refreshToken: $("inputTikTokRefreshToken").value.trim(),
+      };
+      saveTikTokCredentials(creds);
+
       renderProfileAndKpis();
       closeModal("modalAccount");
-      showToast("Detail akun & konfigurasi server GitHub disimpan.");
+      showToast(
+        isTikTokActivated(creds)
+          ? "TikTok Client Key, Secret & Access Token aktif di WebApp!"
+          : "Pengaturan akun & server GitHub disimpan."
+      );
     });
 
     // Close modals
@@ -835,6 +1089,16 @@
     });
   }
 
+  function handleOAuthReturnCode() {
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    if (!code) return;
+    openModal("modalAccount");
+    $("oauthCodeNotice").innerHTML =
+      `Kode OAuth TikTok terdeteksi: <code>${escapeHtml(code)}</code>. Tukar kode ini ke Access Token via TikTok Token API, lalu tempel ke kolom Access Token.`;
+    showToast("Kode OAuth TikTok berhasil diterima dari redirect.");
+  }
+
   // --- INIT ---
   function init() {
     const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || "dark";
@@ -843,6 +1107,7 @@
     updateCountdownDisplay();
     startAutoSyncTimer();
     loadAnalyticsData(false);
+    handleOAuthReturnCode();
   }
 
   document.addEventListener("DOMContentLoaded", init);
