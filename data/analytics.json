@@ -1,0 +1,183 @@
+{
+  "profile": {
+    "name": "Om Pung Store",
+    "handle": "@om.pung.store",
+    "bio": "TikTok Creator & Affiliate Store",
+    "avatar": "assets/avatar.svg",
+    "connected": true,
+    "dailyTarget": 30,
+    "consistencyDailyTarget": 3
+  },
+  "kpi": {
+    "todayUploads": 21,
+    "totalViews": 931300,
+    "totalVideoCount": 993,
+    "avgEr": 0.42,
+    "bestProduct": {
+      "name": "case",
+      "qty": 100
+    },
+    "gmvToday": 400000
+  },
+  "sync": {
+    "lastSync": "2026-11-27T10:40:10.000Z",
+    "intervalMinutes": 60,
+    "provider": "GitHub Actions Cloud"
+  },
+  "consistency7d": [
+    { "date": "2026-11-21", "label": "11/21", "count": 18 },
+    { "date": "2026-11-22", "label": "11/22", "count": 18 },
+    { "date": "2026-11-23", "label": "11/23", "count": 18 },
+    { "date": "2026-11-24", "label": "11/24", "count": 18 },
+    { "date": "2026-11-25", "label": "11/25", "count": 19 },
+    { "date": "2026-11-26", "label": "11/26", "count": 19 },
+    { "date": "2026-11-27", "label": "11/27", "count": 21 }
+  ],
+  "summary30dCount": 926,
+  "videos": [
+    {
+      "id": "7434567890123456001",
+      "title": "Video tanpa judul",
+      "thumbnail": "assets/thumb-case-1.svg",
+      "createdAt": "2026-11-07 08:45:00",
+      "views": 102600,
+      "likes": 294,
+      "comments": 30,
+      "shares": 43,
+      "er": 0.36,
+      "url": "https://www.tiktok.com/@om.pung.store"
+    },
+    {
+      "id": "7434567890123456002",
+      "title": "Video tanpa judul",
+      "thumbnail": "",
+      "createdAt": "2026-11-04 20:34:37",
+      "views": 53400,
+      "likes": 181,
+      "comments": 8,
+      "shares": 20,
+      "er": 0.39,
+      "url": "https://www.tiktok.com/@om.pung.store"
+    },
+    {
+      "id": "7434567890123456003",
+      "title": "Video tanpa judul",
+      "thumbnail": "",
+      "createdAt": "2026-10-30 07:15:00",
+      "views": 46500,
+      "likes": 415,
+      "comments": 7,
+      "shares": 39,
+      "er": 0.99,
+      "url": "https://www.tiktok.com/@om.pung.store"
+    },
+    {
+      "id": "7434567890123456004",
+      "title": "Casing buat Tablet smua tipe",
+      "thumbnail": "",
+      "createdAt": "2026-11-01 22:31:08",
+      "views": 39800,
+      "likes": 109,
+      "comments": 14,
+      "shares": 21,
+      "er": 0.36,
+      "url": "https://www.tiktok.com/@om.pung.store"
+    },
+    {
+      "id": "7434567890123456005",
+      "title": "Casing Stand Lipat",
+      "thumbnail": "assets/thumb-case-5.svg",
+      "createdAt": "2026-11-23 22:37:34",
+      "views": 30300,
+      "likes": 100,
+      "comments": 0,
+      "shares": 14,
+      "er": 0.38,
+      "url": "https://www.tiktok.com/@om.pung.store"
+    },
+    {
+      "id": "7434567890123456006",
+      "title": "Softcase MagSafe Matte Anti Kuning",
+      "thumbnail": "assets/thumb-case-1.svg",
+      "createdAt": "2026-11-27 09:12:00",
+      "views": 24800,
+      "likes": 162,
+      "comments": 19,
+      "shares": 27,
+      "er": 0.84,
+      "url": "https://www.tiktok.com/@om.pung.store"
+    },
+    {
+      "id": "7434567890123456007",
+      "title": "Case Kamera Slide Protector All Type",
+      "thumbnail": "",
+      "createdAt": "2026-11-26 19:40:12",
+      "views": 21400,
+      "likes": 95,
+      "comments": 11,
+      "shares": 16,
+      "er": 0.57,
+      "url": "https://www.tiktok.com/@om.pung.store"
+    },
+    {
+      "id": "7434567890123456008",
+      "title": "Tempered Glass Privacy 9H Anti Gores",
+      "thumbnail": "",
+      "createdAt": "2026-11-25 14:22:05",
+      "views": 18200,
+      "likes": 88,
+      "comments": 6,
+      "shares": 12,
+      "er": 0.58,
+      "url": "https://www.tiktok.com/@om.pung.store"
+    },
+    {
+      "id": "7434567890123456009",
+      "title": "Holder HP Lipat Meja Aluminium Kokoh",
+      "thumbnail": "assets/thumb-case-5.svg",
+      "createdAt": "2026-11-22 11:05:44",
+      "views": 14900,
+      "likes": 74,
+      "comments": 5,
+      "shares": 9,
+      "er": 0.59,
+      "url": "https://www.tiktok.com/@om.pung.store"
+    },
+    {
+      "id": "7434567890123456010",
+      "title": "Case Kulit Elegan iPhone & Android",
+      "thumbnail": "",
+      "createdAt": "2026-11-18 16:30:19",
+      "views": 11600,
+      "likes": 51,
+      "comments": 4,
+      "shares": 8,
+      "er": 0.54,
+      "url": "https://www.tiktok.com/@om.pung.store"
+    },
+    {
+      "id": "7434567890123456011",
+      "title": "Paket Hemat Case + Tempered Glass",
+      "thumbnail": "",
+      "createdAt": "2026-11-12 20:10:00",
+      "views": 9400,
+      "likes": 43,
+      "comments": 3,
+      "shares": 6,
+      "er": 0.55,
+      "url": "https://www.tiktok.com/@om.pung.store"
+    },
+    {
+      "id": "7434567890123456012",
+      "title": "Review Case Shockproof Jatuh Tetap Aman",
+      "thumbnail": "",
+      "createdAt": "2026-10-15 13:15:30",
+      "views": 27500,
+      "likes": 134,
+      "comments": 12,
+      "shares": 18,
+      "er": 0.60,
+      "url": "https://www.tiktok.com/@om.pung.store"
+    }
+  ]
+}
