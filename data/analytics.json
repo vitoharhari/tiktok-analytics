@@ -20,18 +20,46 @@
     "gmvToday": 400000
   },
   "sync": {
-    "lastSync": "2026-11-27T10:40:10.000Z",
+    "lastSync": "2026-11-27T20:56:05.620Z",
     "intervalMinutes": 60,
     "provider": "GitHub Actions Cloud"
   },
   "consistency7d": [
-    { "date": "2026-11-21", "label": "11/21", "count": 18 },
-    { "date": "2026-11-22", "label": "11/22", "count": 18 },
-    { "date": "2026-11-23", "label": "11/23", "count": 18 },
-    { "date": "2026-11-24", "label": "11/24", "count": 18 },
-    { "date": "2026-11-25", "label": "11/25", "count": 19 },
-    { "date": "2026-11-26", "label": "11/26", "count": 19 },
-    { "date": "2026-11-27", "label": "11/27", "count": 21 }
+    {
+      "date": "2026-11-21",
+      "label": "11/21",
+      "count": 18
+    },
+    {
+      "date": "2026-11-22",
+      "label": "11/22",
+      "count": 18
+    },
+    {
+      "date": "2026-11-23",
+      "label": "11/23",
+      "count": 18
+    },
+    {
+      "date": "2026-11-24",
+      "label": "11/24",
+      "count": 18
+    },
+    {
+      "date": "2026-11-25",
+      "label": "11/25",
+      "count": 19
+    },
+    {
+      "date": "2026-11-26",
+      "label": "11/26",
+      "count": 19
+    },
+    {
+      "date": "2026-11-27",
+      "label": "11/27",
+      "count": 21
+    }
   ],
   "summary30dCount": 926,
   "videos": [
@@ -176,7 +204,7 @@
       "likes": 134,
       "comments": 12,
       "shares": 18,
-      "er": 0.60,
+      "er": 0.6,
       "url": "https://www.tiktok.com/@om.pung.store"
     }
   ]
