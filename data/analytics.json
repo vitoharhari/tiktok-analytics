@@ -20,7 +20,7 @@
     "gmvToday": 400000
   },
   "sync": {
-    "lastSync": "2026-12-28T07:53:02.682Z",
+    "lastSync": "2026-12-28T18:47:16.042Z",
     "intervalMinutes": 60,
     "provider": "GitHub Actions Cloud"
   },
